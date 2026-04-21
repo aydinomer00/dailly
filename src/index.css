@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background:
+      radial-gradient(1000px 600px at 100% -10%, rgba(99, 102, 241, 0.10), transparent 60%),
+      radial-gradient(800px 500px at -10% 0%, rgba(236, 72, 153, 0.08), transparent 55%),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 40%);
+  }
+  textarea { field-sizing: content; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-slate-900 text-white hover:bg-slate-800 active:bg-slate-700 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100;
+  }
+  .btn-outline {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply btn text-red-600 hover:bg-red-50;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none transition focus:border-slate-400 focus:ring-2 focus:ring-slate-200;
+  }
+  .textarea {
+    @apply input leading-relaxed resize-none;
+  }
+  .label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white/60 px-2 py-0.5 text-[11px] font-medium text-slate-600;
+  }
+  .section-head {
+    @apply flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em];
+  }
+  .section-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full;
+  }
+}
+
+/* Zengin metin (TipTap editor icerigi + okunan kayitlar) */
+.prose-dailly {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgb(15 23 42);
+  word-wrap: break-word;
+}
+.prose-dailly p { margin: 0.25rem 0; }
+.prose-dailly p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: rgb(148 163 184);
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+.prose-dailly strong { font-weight: 700; color: rgb(15 23 42); }
+.prose-dailly em { font-style: italic; }
+.prose-dailly s { text-decoration: line-through; color: rgb(100 116 139); }
+
+.prose-dailly ul,
+.prose-dailly ol { margin: 0.25rem 0; padding-left: 1.25rem; }
+.prose-dailly ul { list-style: disc; }
+.prose-dailly ol { list-style: decimal; }
+.prose-dailly li { margin: 0.15rem 0; }
+.prose-dailly li::marker { color: rgb(148 163 184); }
+
+.prose-dailly ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+.prose-dailly ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.prose-dailly ul[data-type="taskList"] li > label {
+  margin-top: 0.25rem;
+  user-select: none;
+}
+.prose-dailly ul[data-type="taskList"] li > div { flex: 1; }
+.prose-dailly ul[data-type="taskList"] input[type="checkbox"] {
+  height: 14px;
+  width: 14px;
+  accent-color: rgb(15 23 42);
+  cursor: pointer;
+}
+.prose-dailly ul[data-type="taskList"] li[data-checked="true"] > div { color: rgb(148 163 184); text-decoration: line-through; }
+
+.prose-dailly mark {
+  padding: 0.05rem 0.15rem;
+  border-radius: 0.2rem;
+  background-color: #fef08a;
+  color: inherit;
+}
+
+.prose-dailly code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  background: rgb(241 245 249);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgb(226 232 240);
+}
+.prose-dailly pre {
+  background: rgb(15 23 42);
+  color: rgb(248 250 252);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  font-size: 12.5px;
+  margin: 0.5rem 0;
+}
+.prose-dailly pre code { background: transparent; border: none; padding: 0; color: inherit; font-size: inherit; }
+
+.prose-dailly blockquote {
+  border-left: 3px solid rgb(203 213 225);
+  padding: 0.25rem 0.75rem;
+  color: rgb(71 85 105);
+  margin: 0.5rem 0;
+  background: rgb(248 250 252);
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.prose-dailly h2 { font-size: 1.05rem; font-weight: 700; margin: 0.5rem 0 0.25rem; }
+.prose-dailly h3 { font-size: 0.95rem; font-weight: 700; margin: 0.5rem 0 0.25rem; }
+
+.prose-dailly a {
+  color: rgb(67 56 202);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-dailly img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.5rem 0;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(226 232 240);
+}
+.prose-dailly.ProseMirror-selectednode img,
+.prose-dailly img.ProseMirror-selectednode {
+  outline: 2px solid rgb(79 70 229);
+  outline-offset: 2px;
+}
+
+/* placeholder for empty editor inside rendered view */
+.prose-dailly:empty::before {
+  content: 'Bos';
+  color: rgb(148 163 184);
+}
